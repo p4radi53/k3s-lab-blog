@@ -84,3 +84,31 @@ dialog.addEventListener('click', (event) => { if (event.target === dialog) dialo
 document.addEventListener('keydown', (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); open(); }
 });
+
+// Copy buttons on code blocks
+if (navigator.clipboard) {
+  for (const pre of document.querySelectorAll('.prose pre')) {
+    let box = pre.parentElement;
+    if (!box.classList.contains('highlight')) {
+      box = document.createElement('div');
+      pre.before(box);
+      box.append(pre);
+    }
+    box.classList.add('code');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy';
+    button.textContent = 'copy';
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+        button.textContent = 'copied';
+      } catch {
+        button.textContent = 'failed';
+      }
+      setTimeout(() => { button.textContent = 'copy'; }, 2000);
+    });
+    box.append(button);
+  }
+}
