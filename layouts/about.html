@@ -9,7 +9,7 @@
 <p class="host">{{ site.Params.author }}@blog</p>
 <p class="rule" aria-hidden="true">-------------</p>
 <dl>
-{{- range .Params.card }}
+{{- range .Params.projects }}
 <div><dt>{{ .key }}</dt><dd>{{ .value }}</dd></div>
 {{- end }}
 </dl>
