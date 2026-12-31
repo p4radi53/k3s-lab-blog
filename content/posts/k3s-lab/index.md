@@ -78,6 +78,8 @@ electricity, and when they would pay off against Hetzner. The actual price of su
 
 > **Note:** Boards only (~$247 each), ~5 W per Pi, 1.04 zł/kWh, 3.65 zł per dollar.
 
+I decided to go with the cloud, knowing I'd probably remove the whole cluster after about a month.
+
 ## What's next
 
 <!-- TBC: name and link the next posts once they're published -->
