@@ -1,5 +1,5 @@
 ---
-title: "Why I've built a Kubernetes I didn't need - and why it was so much fun"
+title: "Why I built a Kubernetes cluster I didn't need, and why it was so much fun"
 date: 2026-12-31
 description: "An example post with headings, a list and a code block."
 summary: "An example post with headings, a list and a code block."
@@ -8,23 +8,23 @@ tags: ["meta"]
 
 > **Note:** This blog is part of k3s-lab: a small k3s cluster on Hetzner Cloud, built with Terraform and Ansible and run through Argo CD. This is the first post of the series.
 
-End of December, an ACL injury and, first week of reconvalescence after the surgery. This was my starting point. Lots of free time, lots of pain, physical pain, which only could be mitigated by, mind pain. So that's my solution. I wanted to bring myself to do something in which I'm interested in as well as. Which would be hard for me because I really like doing hard things.
+End of December: an ACL injury and the first week of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my solution. I wanted to make myself do something that interests me and that would also be hard, because I really like doing hard things.
 
 ## The questions
 
-You probably would ask me, what would made made me start such a terrible task to start with? First of all, who would want to set up a Kubernetes cluster, and for what purposes? In the tech space where self-hosting is usually much easier on. Using just virtual machines or some Docker Compose containers. Also, why, why would I set it up in a cloud? So, these are the questions that I'd like to answer.
+You might ask what made me take on such a terrible task in the first place. Who would want to set up a Kubernetes cluster, and for what? In the self-hosting world, things are usually much simpler: a few virtual machines or some Docker Compose containers. And why would I set it up in the cloud? These are the questions I'd like to answer.
 
 ## Why Kubernetes
 
-First of all, the, decision for a Kubernetes cluster. I wanted to learn Kubernetes. I felt always like this is the space that this is the technology which I don't really understand much, especially from the administering purposes, because I've been using it only as a developer. So, this is my decision for it. I wouldn't recommend it though for someone who just wants to self host things. These are much simpler, Using a bar VM or a Docker container setup, and this one is, actually something that most probably I would recommend to set up a Docker container setup instead of such complicated things on one node, and that's it.
+First, the decision to go with Kubernetes. I wanted to learn it. I always felt it was a technology I didn't really understand, especially the admin side, because I had only used it as a developer. That's why I chose it. I wouldn't recommend it, though, to someone who just wants to self-host things. That is much simpler with a bare VM or a Docker setup, and on a single node I would almost always recommend Docker containers over something this complicated.
 
 ## Why the cloud, not a Raspberry Pi
 
-I have also my own project with a Raspberry Pi, which I've bought a cou- a couple of years ago before the RAM prices spike. And that brings me to the second point where why would I use cloud if, and not self host things on my own? So, the idea is that, I really wanted at first to do a standard Kubernetes learning project, which means buying two or three Raspberry Pis and set them up as a Kubernetes cluster with some HDD disk, just at my own home as a home lab, fully private. But, the problem is that the RAM prices in 2026 went so high up that, it just seems unaffordable. And, I've chosen the Hetzner Cloud, which was the least pricey thing. And I've set up my, monthly budget to 20 euros per month. And this is a, quota that I would like to fit in.
+I also have my own project on a Raspberry Pi, which I bought a couple of years ago, before RAM prices spiked. That brings me to the second question: why use the cloud instead of self-hosting at home? At first I really wanted to do a standard Kubernetes learning project: buy two or three Raspberry Pis and set them up as a Kubernetes cluster with some HDDs, as a fully private home lab. The problem is that RAM prices went so high in 2026 that it just seemed unaffordable. So I chose Hetzner Cloud, the cheapest option, and set a budget of 20 euros a month that I want to stay within.
 
 ## Making it hard on purpose
 
-The task is supposed to be hard. Fuck easy life, fuck, being lazy. So we are go going full bare mode VMs with Ansible to automate scripting first, installation of K3S, which is the, easier, Kubernetes, instance, which I really recommend, especially for learning purposes, And thus, we are not using any managed Kubernetes like which Hetzner Hetzner Cloud provides. Why not use AWS, GCP, or Azure? Just because of the price? Hetzner was the, cheapest, and here is my pricing comparison that I did.
+The task is supposed to be hard. Fuck the easy life, fuck being lazy. So we're going with plain VMs, with Ansible automating everything, starting with the installation of k3s: a lighter Kubernetes distribution that I really recommend, especially for learning. That also means no managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price: Hetzner was the cheapest. Here is the comparison I made:
 
 | Provider (region) | Main: 2 vCPU, 4 GB | Worker: 8 GB | Per month |
 |---|---|---|---|
@@ -42,8 +42,8 @@ The task is supposed to be hard. Fuck easy life, fuck, being lazy. So we are go 
 
 ## What surprised me
 
-What surprised me overall in this whole project, I think it was the, overall complexity and security of the Kubernetes cluster inside it, the networking parts, and making sure that, the container namespaces are isolated so that a compromised pod cannot escape and attack other pods and, claim all of the cluster. I'm still not sure that, the current solution that I have is, secure, but, it seems secure enough. So this was also a very good opportunity for me to learn security and networking, which are, are so important skills in today's AI era. So
+What surprised me most in the whole project was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. I'm still not sure my current setup is secure, but it seems secure enough. So this was also a great opportunity to learn security and networking, which are such important skills in today's AI era.
 
 ## What's next
 
-So this is the part, the, the first part of a series of, posts that I will be posting about this project. I really hope that you, have fun reading it, that you can extract some, learning lessons from my mistakes and my way of thinking, and, maybe correct me in some ways. So, have fun.
+This is the first part of a series of posts about this project. I really hope you have fun reading it, that you can take some lessons from my mistakes and my way of thinking, and maybe correct me here and there. Have fun!
