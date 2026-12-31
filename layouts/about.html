@@ -4,24 +4,28 @@
 {{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
 </div>
 <section class="card" aria-label="At a glance">
-{{ partial "monke.html" . }}
+{{- with resources.Get "img/me.jpg" }}
+{{- $img := .Fill "400x500 Center webp q80" }}
+<img class="me" src="{{ $img.RelPermalink }}" alt="{{ site.Params.author }} sitting on a stone wall above a river and a city" width="200" height="250">
+{{- end }}
 <div>
 <p class="host">{{ site.Params.author }}@blog</p>
 <p class="rule" aria-hidden="true">-------------</p>
 <dl>
 {{- range .Params.projects }}
-<div><dt>{{ .key }}</dt><dd>{{ .value }}</dd></div>
+{{ $key := .key }}<div><dt>{{ with site.GetPage (printf "/tags/%s" (urlize $key)) }}<a href="{{ .RelPermalink }}">{{ $key }}</a>{{ else }}{{ $key }}{{ end }}</dt><dd>{{ .value }}</dd></div>
 {{- end }}
 </dl>
+<nav class="find-me" aria-label="Find me">
+{{- range site.Params.social }}{{ if .url }}
+<a href="{{ .url }}" rel="me">{{ partial "icon.html" .icon }}{{ .name }}</a>
+{{- end }}{{ end }}
+</nav>
 </div>
 </section>
 <div class="columns">
-<article class="prose">{{ .Content }}</article>
-<aside class="side" aria-label="Find me">
-<p>-- find me --</p>
-{{- range site.Params.social }}{{ if .url }}
-<a href="{{ .url }}" rel="me">{{ .name }}</a>
-{{- end }}{{ end }}
-</aside>
+<article class="prose">
+{{ .Content }}
+</article>
 </div>
 {{ end }}
