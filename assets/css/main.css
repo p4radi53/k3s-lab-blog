@@ -112,6 +112,7 @@ main { flex: 1; }
 .prose h4 { font-size: 16px; }
 .prose :is(h2, h3, h4)::before { content: "> "; content: "> " / ""; color: var(--muted); font-family: var(--mono); font-weight: 700; }
 .prose code { color: var(--orange); font: 14px var(--mono); }
+.prose mark { background: none; color: var(--orange); }
 .prose pre { overflow-x: auto; padding: 14px 16px; background: var(--bg-dark); border: 1px solid var(--line); line-height: 1.7; }
 .prose pre code { color: var(--text); line-height: inherit; }
 .prose .code { position: relative; margin: 0 0 24px; }
