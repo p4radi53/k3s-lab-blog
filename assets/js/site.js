@@ -112,3 +112,16 @@ if (navigator.clipboard) {
     box.append(button);
   }
 }
+
+// Heading links copy their address
+if (navigator.clipboard) {
+  for (const link of document.querySelectorAll('.prose .anchor')) {
+    link.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link.href);
+        link.dataset.copied = '';
+        setTimeout(() => { delete link.dataset.copied; }, 2000);
+      } catch {}
+    });
+  }
+}
