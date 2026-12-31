@@ -26,15 +26,15 @@ I'll make a separate post about the development cycle I used for this project ;)
 
 ## Why Kubernetes
 
-I wanted to LEARN. That's it. I always felt like it was a technology I didn't really understand, especially the admin side, because I had only used it as a developer. If someone wanted to actually self host something - I'd really encourage them to use Docker containers on a single node. 
+I wanted to LEARN. That's it. I always felt like it was a technology I didn't really understand, especially ==the admin side==, because I had only used it as a developer. If someone wanted to actually self host something - I'd really encourage them to use Docker containers on a single node. 
 
 ## Why the cloud, not a Raspberry Pi
 
-At first I wanted a standard Kubernetes learning project: two or three Raspberry Pis with some HDDs, as a fully private home lab. I already run a project on a Raspberry Pi, bought a couple of years ago, before RAM prices spiked. In 2026 they went so high that more Pis just seemed unaffordable. So I chose Hetzner Cloud, the cheapest option, with a budget of 20 euros a month.
+At first I wanted a standard Kubernetes learning project: two or three Raspberry Pis with some HDDs, as a fully private home lab. I already run a project on a Raspberry Pi, bought a couple of years ago, before RAM prices spiked. In 2026 they went so high that more Pis just seemed unaffordable. So I chose Hetzner Cloud, the cheapest option, with a budget of ==20 euros a month==.
 
 ## Making it hard on purpose
 
-The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: plain VMs, with Ansible automating scripting on the nodes, starting with the installation of k3s, a lighter Kubernetes distribution that I really recommend for learning. No managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price. Here is the comparison AI made in December 2026:
+The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: ==plain VMs==, with Ansible automating scripting on the nodes, starting with the installation of k3s, a lighter Kubernetes distribution that I really recommend for learning. No managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price. Here is the comparison AI made in December 2026:
 
 | Provider (region) | Main: 2 vCPU, 4 GB | Worker: 8 GB | Per month |
 |---|---|---|---|
@@ -50,7 +50,7 @@ The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: plain 
 
 ## What surprised me the most during the project
 
-KUBERNETES IS HARD. What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. I'm still not sure my setup is secure, I wouldn't trust it 100% if I were you. However, it was a great chance to learn security and networking, which are such important skills in today's AI era.
+KUBERNETES IS HARD. What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that ==a compromised pod can't escape==, attack other pods and take over the whole cluster. I'm still not sure my setup is secure, I wouldn't trust it 100% if I were you. However, it was a great chance to learn security and networking, which are such important skills in today's AI era.
 
 ## What's next
 
