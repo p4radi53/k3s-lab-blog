@@ -49,7 +49,7 @@ The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: ==plai
 
 ## What surprised me the most during the project
 
-KUBERNETES IS HARD 🤯, which I knew, but... What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. These were the parts that were hardest for me to understand, probably because I had the least exposure to such problems up until now. However, it was a great chance to learn security and networking, which are very important skills in today's AI era. I'll describe the complexities I ran into in the next posts.
+KUBERNETES IS HARD, which I knew, but... What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. These were the parts that were hardest for me to understand, probably because I had the least exposure to such problems up until now. However, it was a great chance to learn security and networking, which are very important skills in today's AI era. I'll describe the complexities I ran into in the next posts.
 
 ## Why the cloud, not a Raspberry Pi
 
@@ -82,6 +82,8 @@ I decided to go with the cloud, knowing I'd probably remove the whole cluster af
 
 ## What's next
 
-<!-- TBC: name and link the next posts once they're published -->
+Next up:
+
+- **Building the cluster:** plain Hetzner VMs, Terraform and Ansible, and getting k3s running
 
 This is the first part of a series about this project. Writing these posts is also my way of recollecting the knowledge I've gathered, putting it in order in my own head. I hope you take some lessons from my mistakes and my way of thinking, and maybe correct me here and there. Have fun! 🐒
