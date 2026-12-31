@@ -49,7 +49,7 @@ The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: ==plai
 
 ## What surprised me the most during the project
 
-"KUBERNETES IS HARD" - yeah, yeah, everyone says that but... It really surprised me how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. These were the parts that were hardest for me to understand, probably because I had the least exposure to such problems up until now. However, it was a great chance to learn security and networking, which are very important skills in today's AI era. I'll describe the complexities I ran into in the next posts.
+"KUBERNETES IS HARD" - yeah, yeah, everyone says that but... It really surprised me how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. These were the parts that were hardest for me to understand, probably because I had the least exposure to such problems up until now. However, it was a great chance to learn security and networking. I'll describe the complexities I ran into in the next posts.
 
 ## Why the cloud, not a Raspberry Pi
 
