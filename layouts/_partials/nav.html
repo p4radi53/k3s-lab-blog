@@ -1,0 +1,11 @@
+{{- $page := . -}}
+<header class="bar">
+<nav aria-label="Main">
+<a class="session" href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
+{{- range $i, $m := site.Menus.main }}
+{{- $here := or ($page.IsMenuCurrent "main" $m) ($page.HasMenuCurrent "main" $m) (and $m.Page ($page.IsDescendant $m.Page)) }}
+<a href="{{ $m.URL }}"{{ if $here }} aria-current="{{ cond ($page.IsMenuCurrent "main" $m) "page" "true" }}"{{ end }}>{{ add $i 1 }}:{{ $m.Name }}{{ if $here }}*{{ end }}</a>
+{{- end }}
+<button type="button" class="search-open" aria-label="Search" hidden>{{ partial "icon.html" "search" }}<kbd>⌘K</kbd></button>
+</nav>
+</header>

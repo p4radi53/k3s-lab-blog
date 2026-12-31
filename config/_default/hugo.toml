@@ -1,21 +1,61 @@
 baseURL = "https://blog.p4radi53.com/"
+title = "p4radi53"
+locale = "en"
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 summaryLength = 0
+capitalizeListTitles = false
 buildDrafts = false
 buildFuture = false
 enableEmoji = true
 
-[pagination]
-  pagerSize = 20
+[params]
+  description = "Personal tech blog: learning notes and loose thoughts."
+  author = "p4radi53"
+  headline = "Personal Tech Blog"
+  tagline = "Learning notes and loose thoughts"
+  recentPosts = 5
+  dateFormat = "2 January 2006"
+
+  # Icons on the home page and links on About. Leave a url empty to hide it.
+  [[params.social]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/p4radi53"
+  [[params.social]]
+    name = "LinkedIn"
+    icon = "linkedin"
+    url = ""
+
+[[menus.main]]
+  name = "posts"
+  pageRef = "/posts"
+  weight = 10
+[[menus.main]]
+  name = "about"
+  pageRef = "/about"
+  weight = 20
 
 [taxonomies]
   tag = "tags"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["html", "rss", "json"]
 
 [sitemap]
   changefreq = "weekly"
   filename = "sitemap.xml"
   priority = 0.5
+
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+  [markup.goldmark.parser.attribute]
+    block = true
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  noClasses = false
+  lineNos = false
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3

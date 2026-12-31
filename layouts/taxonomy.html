@@ -1,0 +1,9 @@
+{{ define "main" }}
+<div class="title">
+<h1><span aria-hidden="true">--- </span>{{ .Title }}<span aria-hidden="true"> ---</span></h1>
+<p>{{ len .Pages }} {{ cond (eq (len .Pages) 1) "tag" "tags" }}</p>
+</div>
+<div class="list"><div class="rows">
+{{ range .Data.Terms.Alphabetical }}<p class="term"><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></p>
+{{ end }}</div></div>
+{{ end }}

@@ -1,0 +1,8 @@
+{{- $src := .Destination | safeURL -}}
+{{- $w := "" }}{{ $h := "" -}}
+{{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ if and (ne .MediaType.SubType "svg") (eq .ResourceType "image") }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}{{ end -}}
+{{- if .IsBlock -}}
+<figure><img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy"{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }}>{{ with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy">
+{{- end -}}

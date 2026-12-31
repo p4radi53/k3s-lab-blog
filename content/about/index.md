@@ -1,14 +1,22 @@
 ---
 title: "About"
-description: "What this blog is."
-showDate: false
-showReadingTime: false
-showAuthor: false
-showTableOfContents: false
+description: "The human behind the monke."
+subtitle: "The human behind the monke"
+layout: about
+# The terminal card. Add rows such as role, based in or learning.
+card:
+  - key: cluster
+    value: k3s on Hetzner Cloud
+  - key: tools
+    value: Terraform, Ansible, Argo CD
 ---
 
-This blog is part of **k3s-lab**, a hands-on DevOps learning lab: a k3s cluster on Hetzner Cloud
-built with Terraform and Ansible and run through Argo CD.
+## What you will find here
 
-The site itself is built with [Hugo](https://gohugo.io/) and the
-[Blowfish](https://blowfish.page/) theme, and hosted on Cloudflare Pages.
+- Notes on what I learn, written down so I remember it
+- Posts from k3s-lab, my small Kubernetes cluster
+- Loose thoughts that fit nowhere else
+
+## Built with
+
+[Hugo](https://gohugo.io/) and a theme made for this blog, hosted on Cloudflare Pages.
