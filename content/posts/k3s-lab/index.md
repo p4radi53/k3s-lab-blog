@@ -4,15 +4,16 @@ date: 2026-12-31
 description: "An ACL surgery, lots of free time and a €20 budget: why I built a k3s cluster from scratch that I didn't need, and what it taught me."
 summary: "End of December, an ACL injury and way too much free time. So I built a Kubernetes cluster nobody asked for: plain VMs on Hetzner, k3s and no shortcuts. Why Kubernetes, why the cloud and not a Pi, and why it was harder than I thought."
 tags: ["k3s-lab"]
+aliases: ["/posts/hello-k3s-lab/"]
 ---
 
 > **Note:** Part of k3s-lab: a small k3s cluster on Hetzner Cloud built from scratch with Terraform and Ansible and run through Argo CD. Welcome to the Kubernetes series.
 
 > **Note:** I wrote this post myself, mostly by dictating it. AI (Claude) helped with the editing: it split the text into sections and ordered them, made the tables, cut filler, fixed grammar and style, added the highlights, a few linking sentences, and wrote the description.
 
-End of December - it's Christmas and partying time. For me though - an ==ACL injury== (heavy knee injury) and the first weeks of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my getaway struggle. I wanted to make myself do something that interests me and that would also be hard, just because.
+End of December - it's Christmas and partying time. For me though - an ACL injury (a heavy knee injury) and the first weeks of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my getaway struggle. I wanted to make myself do something that interests me and that would also be hard, just because.
 
-The infrastructure project is now archived publicly under [this link](https://github.com/p4radi53/k3s-lab-archive). I've moved the actual infra to a private repo and I'm developing it further there. The public version, though, is the one from when I reached a point I was satisfied with.
+The ==infrastructure project is now archived== publicly under [this link](https://github.com/p4radi53/k3s-lab-archive). I've moved the actual infra to a private repo and I'm developing it further there. The public version, though, is the one from when I reached a point I was satisfied with.
 
 A bit about my background. I'm a Senior Data Engineer, working mostly on data pipelines in Databricks, with some GenAI and backend programming experience. I don't do cloud or DevOps professionally, although I understand many of the concepts that helped me build such a cluster. So don't feel scared if you don't understand everything right away: I'll dive deeper into the concepts in the next posts.
 
