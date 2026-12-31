@@ -12,19 +12,19 @@ End of December: an ==ACL injury== and the first week of recovery after surgery.
 
 ## The questions
 
-You might ask what made me take on such a terrible task in the first place. Who would want to set up a Kubernetes cluster, and for what? In the self-hosting world, things are usually much simpler: a few virtual machines or some Docker Compose containers. And why would I set it up in the cloud? These are the questions I'd like to answer.
+You might ask what made me take on such a terrible task in the first place. Who would want to set up a Kubernetes cluster, and for what? In the self-hosting world, things are usually much simpler: a few virtual machines or some Docker Compose containers. And why set it up in the cloud?
 
 ## Why Kubernetes
 
-First, the decision to go with Kubernetes. I wanted to learn it. I always felt it was a technology I didn't really understand, especially the admin side, because I had only used it as a developer. That's why I chose it. I wouldn't recommend it, though, to someone who just wants to self-host things. That is much simpler with a bare VM or a Docker setup, and on a single node I would almost always recommend Docker containers over something this complicated.
+I wanted to learn Kubernetes. I always felt it was a technology I didn't really understand, especially the admin side, because I had only used it as a developer. I wouldn't recommend it, though, to someone who just wants to self-host things: on a single node, a bare VM or a Docker setup is much simpler.
 
 ## Why the cloud, not a Raspberry Pi
 
-I also have my own project on a Raspberry Pi, which I bought a couple of years ago, before RAM prices spiked. That brings me to the second question: why use the cloud instead of self-hosting at home? At first I really wanted to do a standard Kubernetes learning project: buy two or three Raspberry Pis and set them up as a Kubernetes cluster with some HDDs, as a fully private home lab. The problem is that RAM prices went so high in 2026 that it just seemed unaffordable. So I chose Hetzner Cloud, the cheapest option, and set a budget of 20 euros a month that I want to stay within.
+At first I wanted a standard Kubernetes learning project: two or three Raspberry Pis with some HDDs, as a fully private home lab. I already run a project on a Raspberry Pi, bought a couple of years ago, before RAM prices spiked. In 2026 they went so high that more Pis just seemed unaffordable. So I chose Hetzner Cloud, the cheapest option, with a budget of 20 euros a month.
 
 ## Making it hard on purpose
 
-The task is supposed to be hard. Fuck the easy life, fuck being lazy. So we're going with plain VMs, with Ansible automating everything, starting with the installation of k3s: a lighter Kubernetes distribution that I really recommend, especially for learning. That also means no managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price: Hetzner was the cheapest. Here is the comparison I made:
+The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: plain VMs, with Ansible automating everything, starting with the installation of k3s, a lighter Kubernetes distribution that I really recommend for learning. No managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price. Here is the comparison I made:
 
 | Provider (region) | Main: 2 vCPU, 4 GB | Worker: 8 GB | Per month |
 |---|---|---|---|
@@ -36,14 +36,12 @@ The task is supposed to be hard. Fuck the easy life, fuck being lazy. So we're g
 
 > **Note:** On-demand list prices from December 2026, excluding VAT, 730 hours a month, servers
 > only. Hetzner's total includes two public IPv4 addresses (€0.50 each), a 40–80 GB disk and
-> 20 TB of traffic; with 23% VAT it comes to about €18.43. On the other four, disks, public IPv4
-> addresses and outbound traffic cost extra, and the AWS, Azure and Google Cloud worker sizes have
-> only 2 vCPUs at that price.
+> 20 TB of traffic; with 23% VAT it comes to about €18.43. 
 
 ## What surprised me
 
-What surprised me most in the whole project was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. I'm still not sure my current setup is secure, but it seems secure enough. So this was also a great opportunity to learn security and networking, which are such important skills in today's AI era.
+What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. I'm still not sure my setup is secure, but it seems secure enough. It was a great chance to learn security and networking, which are such important skills in today's AI era.
 
 ## What's next
 
-This is the first part of a series of posts about this project. I really hope you have fun reading it, that you can take some lessons from my mistakes and my way of thinking, and maybe correct me here and there. Have fun!
+This is the first part of a series about this project. I hope you take some lessons from my mistakes and my way of thinking, and maybe correct me here and there. Have fun!
