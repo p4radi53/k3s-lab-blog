@@ -8,15 +8,25 @@ tags: ["meta"]
 
 > **Note:** This blog is part of k3s-lab: a small k3s cluster on Hetzner Cloud, built with Terraform and Ansible and run through Argo CD. This is the first post of the series.
 
-End of December: an ==ACL injury== and the first week of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my solution. I wanted to make myself do something that interests me and that would also be hard, because I really like doing hard things.
+End of December: an ==ACL injury== and the first week of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my getaway struggle. I wanted to make myself do something that interests me and that would also be hard, just because.
 
-## The questions
+The infrastructure project is now archived publicly under this link, I've moved the actual infra to the private repo and I'm developing it further there. The public version although is the one when I reached the point I was satisfied with.
 
-You might ask what made me take on such a terrible task in the first place. Who would want to set up a Kubernetes cluster, and for what? In the self-hosting world, things are usually much simpler: a few virtual machines or some Docker Compose containers. And why set it up in the cloud?
+## Achieving more with the clankers (AI usage)
+
+A year ago it might've seemed to me impossible to make my own kubernetes cluster. Things changed tho, with the slop machines getting better and better. Although honeslty the task wasn't that simple still.
+
+I didn't write any piece of code in the repo. However - I'd say 90% of decisions come directly from me - these are the ways I used Claude for the project. 
+
+- Researching best practices
+- Providing me with example solutions to the problem with ups and downs - I usually knew what I wanted to achieve, which came from my working experience - I just didn't know how to achieve it exactly 
+- Writing the manifests and debugging the issues on the cluster.
+
+I'll make a separate post about the development cycle I used for this project ;)
 
 ## Why Kubernetes
 
-I wanted to learn Kubernetes. I always felt it was a technology I didn't really understand, especially the admin side, because I had only used it as a developer. I wouldn't recommend it, though, to someone who just wants to self-host things: on a single node, a bare VM or a Docker setup is much simpler.
+I wanted to LEARN. That's it. I always felt like it was a technology I didn't really understand, especially the admin side, because I had only used it as a developer. If someone wanted to actually self host something - I'd really encourage them to use Docker containers on a single node. 
 
 ## Why the cloud, not a Raspberry Pi
 
@@ -24,7 +34,7 @@ At first I wanted a standard Kubernetes learning project: two or three Raspberry
 
 ## Making it hard on purpose
 
-The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: plain VMs, with Ansible automating everything, starting with the installation of k3s, a lighter Kubernetes distribution that I really recommend for learning. No managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price. Here is the comparison I made:
+The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: plain VMs, with Ansible automating scripting on the nodes, starting with the installation of k3s, a lighter Kubernetes distribution that I really recommend for learning. No managed Kubernetes, like the one Hetzner Cloud provides. Why not AWS, GCP or Azure? Mostly the price. Here is the comparison AI made in December 2026:
 
 | Provider (region) | Main: 2 vCPU, 4 GB | Worker: 8 GB | Per month |
 |---|---|---|---|
@@ -38,9 +48,9 @@ The task is supposed to be hard. Fuck the easy life, fuck being lazy. So: plain 
 > only. Hetzner's total includes two public IPv4 addresses (€0.50 each), a 40–80 GB disk and
 > 20 TB of traffic; with 23% VAT it comes to about €18.43. 
 
-## What surprised me
+## What surprised me the most during the project
 
-What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. I'm still not sure my setup is secure, but it seems secure enough. It was a great chance to learn security and networking, which are such important skills in today's AI era.
+KUBERNETES IS HARD. What surprised me most was how complex the cluster's security and networking are: making sure workloads are isolated, so that a compromised pod can't escape, attack other pods and take over the whole cluster. I'm still not sure my setup is secure, I wouldn't trust it 100% if I were you. However, it was a great chance to learn security and networking, which are such important skills in today's AI era.
 
 ## What's next
 
