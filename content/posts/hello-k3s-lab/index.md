@@ -1,5 +1,5 @@
 ---
-title: "Why I built a Kubernetes cluster I didn't need, and why it was so much fun"
+title: "My own k3s cluster in the cloud I didn't need at all"
 date: 2026-12-31
 description: "An example post with headings, a list and a code block."
 summary: "An example post with headings, a list and a code block."
@@ -8,7 +8,7 @@ tags: ["meta"]
 
 > **Note:** This blog is part of k3s-lab: a small k3s cluster on Hetzner Cloud, built with Terraform and Ansible and run through Argo CD. This is the first post of the series.
 
-End of December: an ACL injury and the first week of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my solution. I wanted to make myself do something that interests me and that would also be hard, because I really like doing hard things.
+End of December: an ==ACL injury== and the first week of recovery after surgery. That was my starting point. Lots of free time and lots of pain, physical pain, which could only be dulled by a different kind of pain: a hard problem for my mind. So that became my solution. I wanted to make myself do something that interests me and that would also be hard, because I really like doing hard things.
 
 ## The questions
 
