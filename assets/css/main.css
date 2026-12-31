@@ -159,6 +159,13 @@ main { flex: 1; }
 .card dt { flex: 0 0 112px; color: var(--blue); }
 .card dd { flex: 1 1 180px; }
 .card + .columns { margin-top: 56px; }
+.card dt a { color: inherit; }
+.card dt a:hover { color: var(--accent-hover); }
+.find-me { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 16px; margin-top: 24px; }
+.find-me a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); color: var(--soft); }
+.find-me a:hover { background: var(--line); color: var(--white); }
+.find-me svg { width: 18px; height: 18px; }
+.card .me { display: block; width: 200px; height: auto; border: 1px solid var(--line); }
 
 /* search */
 .search { width: min(640px, calc(100% - 32px)); margin-top: 12vh; padding: 0; background: var(--bg-dark); border: 1px solid var(--line); color: var(--text); font: 15px var(--mono); }
