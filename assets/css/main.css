@@ -114,6 +114,12 @@ main { flex: 1; }
 .prose code { color: var(--orange); font: 14px var(--mono); }
 .prose pre { overflow-x: auto; padding: 14px 16px; background: var(--bg-dark); border: 1px solid var(--line); line-height: 1.7; }
 .prose pre code { color: var(--text); line-height: inherit; }
+.prose .code { position: relative; margin: 0 0 24px; }
+.prose .code pre { margin: 0; padding-right: 88px; }
+.copy { position: absolute; top: 6px; right: 6px; min-height: 32px; padding: 0 10px; border: 0; background: var(--bg-dark); color: var(--muted); font: 13px var(--mono); }
+.copy::before { content: "["; color: var(--dim); }
+.copy::after { content: "]"; color: var(--dim); }
+.copy:hover, .copy:focus-visible { color: var(--accent-hover); }
 .prose img { display: block; max-width: 100%; height: auto; }
 .prose figure { margin: 0 0 28px; counter-increment: fig; }
 .prose figure img { margin: 0 auto; border: 1px solid var(--line); }
