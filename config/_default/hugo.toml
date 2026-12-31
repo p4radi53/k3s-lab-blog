@@ -59,3 +59,5 @@ enableEmoji = true
 [markup.tableOfContents]
   startLevel = 2
   endLevel = 3
+[markup.goldmark.extensions.extras.mark]
+  enable = true
