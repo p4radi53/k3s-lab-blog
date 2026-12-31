@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="hero">
+<div>
+<h1>{{ site.Title }}</h1>
+<p class="headline">{{ site.Params.headline }}</p>
+<p class="tagline">--- {{ site.Params.tagline }} ---</p>
+<div class="intro">{{ .Content }}</div>
+<p class="social">
+{{- range site.Params.social }}{{ if .url }}<a href="{{ .url }}" rel="me" aria-label="{{ .name }}">{{ partial "icon.html" .icon }}</a>{{ end }}{{ end -}}
+</p>
+</div>
+</section>
+<section class="recent">
+<h2>--- Recent ---</h2>
+{{- range first site.Params.recentPosts (where site.RegularPages "Section" "posts") }}
+<article>
+<h3><span aria-hidden="true">*</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+<p class="date">{{ .Date.Format site.Params.dateFormat }} · {{ .ReadingTime }} min</p>
+<p class="meta">{{ partial "tags.html" . }}</p>
+{{ with .Summary }}<p class="summary">{{ . | plainify }}</p>{{ end }}
+</article>
+{{- end }}
+<p class="more"><a href="{{ "/posts/" | relURL }}">Show more →</a></p>
+</section>
+{{ end }}

@@ -1,0 +1,8 @@
+<article class="row" data-tags="{{ delimit (.Params.tags | default slice) "|" }}" data-year="{{ .Date.Format "2006" }}">
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
+<div>
+<h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+{{ with .Summary }}<p class="summary">{{ . | plainify }}</p>{{ end }}
+<p class="meta">{{ partial "tags.html" . }}<span>{{ .ReadingTime }} min</span></p>
+</div>
+</article>

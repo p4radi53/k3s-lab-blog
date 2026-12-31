@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="title">
+<h1><span aria-hidden="true">--- </span>{{ .Title }}<span aria-hidden="true"> ---</span></h1>
+{{ with .Params.subtitle }}<p>{{ . }}</p>{{ end }}
+</div>
+<section class="card" aria-label="At a glance">
+{{ partial "monke.html" . }}
+<div>
+<p class="host">{{ site.Params.author }}@blog</p>
+<p class="rule" aria-hidden="true">-------------</p>
+<dl>
+{{- range .Params.card }}
+<div><dt>{{ .key }}</dt><dd>{{ .value }}</dd></div>
+{{- end }}
+</dl>
+</div>
+</section>
+<div class="columns">
+<article class="prose">{{ .Content }}</article>
+<aside class="side" aria-label="Find me">
+<p>-- find me --</p>
+{{- range site.Params.social }}{{ if .url }}
+<a href="{{ .url }}" rel="me">{{ .name }}</a>
+{{- end }}{{ end }}
+</aside>
+</div>
+{{ end }}

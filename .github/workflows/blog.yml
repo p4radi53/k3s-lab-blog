@@ -28,7 +28,7 @@ jobs:
       - name: Hugo build
         run: |
           docker run --rm -v "${PWD}:/project" -w /project --user "$(id -u):$(id -g)" \
-            -e HOME=/tmp -e GOPATH=/tmp/go -e HUGO_CACHEDIR=/tmp/hugo_cache \
+            -e HOME=/tmp -e HUGO_CACHEDIR=/tmp/hugo_cache \
             "${HUGO_IMAGE}" --minify --panicOnWarning
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

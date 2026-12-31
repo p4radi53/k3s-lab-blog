@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond .IsHome (printf "%s · %s" site.Title site.Params.headline) (printf "%s · %s" .Title site.Title) }}
+{{- $desc := .Description | default site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="theme-color" content="#1a1b26">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ cond (and .IsPage (eq .Section "posts")) "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+{{- with site.Home.OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+{{- end }}
+{{- $css := slice (resources.Get "css/fonts.css") (resources.Get "css/main.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="scene{{ if not .IsHome }} scene-short{{ end }}"><div>
+{{ (resources.Get (cond .IsHome "scene/home.svg" "scene/short.svg")).Content | safeHTML }}
+{{- if .IsHome }}
+<figure class="monke-hill">{{ partial "monke.html" . }}<figcaption>embr4ce m0nke</figcaption></figure>
+{{- end }}
+</div></div>
+<div class="texture" aria-hidden="true"></div>
+{{ partial "nav.html" . }}
+<div class="wrap">
+<main id="content">{{ block "main" . }}{{ end }}</main>
+<footer><span>© {{ now.Format "2006" }} {{ site.Params.author }}</span><span>Powered by <a href="https://gohugo.io/">Hugo</a></span></footer>
+</div>
+{{ partial "search.html" . }}
+</body>
+</html>

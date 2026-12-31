@@ -1,7 +1,6 @@
 ---
-title: "k3s-lab"
-description: "Notes from building a k3s cluster on Hetzner Cloud."
+title: "p4radi53"
+description: "Personal tech blog: learning notes and loose thoughts."
 ---
 
-Writing down what I learn while running a small k3s cluster: Terraform, Ansible, Argo CD and
-everything in between.
+Welcome! I write about what I learn, sometimes what I think too. Embrace monke and carry on.

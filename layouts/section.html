@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $posts := .RegularPages }}
+<div class="title">
+<h1><span aria-hidden="true">--- </span>{{ .Title }}<span aria-hidden="true"> ---</span></h1>
+<p id="count" aria-live="polite">{{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}</p>
+</div>
+<div class="list">
+<div class="rows">
+{{ range $posts }}{{ partial "row.html" . }}{{ end }}
+<p class="empty" hidden>No posts match these filters.</p>
+</div>
+<aside class="filters" aria-label="Filter posts" hidden>
+<p>-- filter --</p>
+{{- $tags := slice }}{{ range $posts }}{{ $tags = $tags | append (.Params.tags | default slice) }}{{ end }}
+{{- $years := slice }}{{ range $posts }}{{ $years = $years | append (.Date.Format "2006") }}{{ end }}
+{{- range $name, $values := dict "tags" (uniq $tags | sort) "years" (uniq $years) }}
+<p id="f-{{ $name }}" class="group">{{ $name }}</p>
+<div role="group" aria-labelledby="f-{{ $name }}" data-filter="{{ cond (eq $name "tags") "tag" "year" }}">
+<button type="button" data-value="" aria-pressed="true"><span>all</span><span class="n"></span></button>
+{{- range $values }}
+<button type="button" data-value="{{ . }}" aria-pressed="false"><span>{{ . }}</span><span class="n"></span></button>
+{{- end }}
+</div>
+{{- end }}
+</aside>
+</div>
+{{ end }}
